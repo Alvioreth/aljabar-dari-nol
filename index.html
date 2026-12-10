@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aljabar dari nol</title>
+<meta name="claude:search" content="Materi coaching clinic aljabar untuk persiapan SNBT, ditulis untuk siswa yang baru mulai. Berisi timbangan interaktif untuk memahami persamaan, penjelasan istilah, cara menyederhanakan, persamaan linear, sistem dua variabel, identitas penting, dan trik soal. Diakhiri 10 soal latihan pilihan ganda dari mudah ke sulit dengan pembahasan langkah demi langkah. Tampilannya seperti buku tulis dengan tinta biru dan coretan pulpen merah guru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: friendly, clear, for students starting from zero
+   IDEA a student's grid exercise book: blue ballpoint ink, the teacher's red pen, a yellow highlighter
+   PICTURE a working balance scale that solves 2x + 3 = 11 step by step
+   COLOUR white paper, ballpoint blue field, red pen accent, highlighter yellow
+   TYPE Plus Jakarta Sans for everything, Kalam for the teacher's handwritten notes
+   LAYOUT title over a blue band; scale wide with the equation panel beside it; phone: title, scale, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#16181d,#e9ebf1);--soft:light-dark(#4f5563,#a9aebb);--pen:light-dark(#1f47d6,#86a2ff);--field:light-dark(#1f47d6,#172c78);--red:light-dark(#c92a2a,#ff8080);--hl:light-dark(#fff1a8,#3d3714);--line:light-dark(#e1e5ee,#2a2e38);--card:light-dark(#ffffff,#181b22);--grid:light-dark(#e4eaff,#202740);--wt:light-dark(#3a3f4b,#c5cad6);--wtink:light-dark(#ffffff,#16181d);--tint:light-dark(#f3f6ff,#151a2b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:800;margin:22px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+i.v{font-style:italic;font-weight:600;color:var(--pen)}
+.m{font-size:clamp(20px,2.6vw,26px);font-weight:600;white-space:nowrap}
+.hand{font-family:Kalam,cursive;color:var(--red);font-size:19px;line-height:1.35}
+mark{background:var(--hl);color:inherit;padding:0 .2em;border-radius:3px}
+.nw{white-space:nowrap}
+/* hero */
+.hero{background:var(--field);color:#fff}
+.hero p{color:#e8edff;font-size:18px}
+.hero .lab p{color:var(--ink);font-size:16px}
+.hero .lab .hand{color:var(--red);font-size:19px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.nav a{color:#fff;text-decoration:none;border:1.5px solid #ffffff66;border-radius:99px;padding:7px 14px;font-weight:600;font-size:14.5px}
+.nav a:hover,.nav a:focus-visible{background:#ffffff22;outline:none;border-color:#fff}
+.lab{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);background:var(--card);color:var(--ink);border-radius:14px;overflow:hidden}
+.fig{position:relative;min-height:330px;background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{padding:24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.eq{font-size:clamp(34px,4.4vw,46px);font-weight:800;color:var(--pen);white-space:nowrap;line-height:1.1}
+.stepn{font-size:14px;color:var(--soft);font-weight:600}
+.note{font-size:16px;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+button{font:inherit;font-weight:600;min-height:44px;border-radius:10px;padding:8px 16px;cursor:pointer;border:1.5px solid var(--pen);background:var(--pen);color:#fff}
+:root button{color:light-dark(#fff,#0d1230)}
+button.ghost{background:transparent;color:var(--pen)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+svg text{font-family:"Plus Jakarta Sans",sans-serif}
+.sh{fill:light-dark(#00000014,#00000055)}
+.base{fill:var(--wt)}
+.post{fill:var(--wt)}
+.piv{fill:var(--red)}
+.beam{fill:var(--ink)}
+.plate{fill:light-dark(#c9d3ec,#3b4560)}
+.plateL{stroke:light-dark(#ffffff,#5d6a8e);stroke-width:2}
+.xb{fill:var(--pen)}
+.xt{fill:light-dark(#fff,#0d1230);font-weight:800;font-style:italic;text-anchor:middle;dominant-baseline:central}
+.wt{fill:var(--wt)}
+.wl{fill:var(--wtink);font-weight:800;text-anchor:middle;dominant-baseline:central}
+.side{fill:var(--soft);font-size:14px;font-weight:600;text-anchor:middle}
+.eqs{fill:var(--red);font-size:30px;font-weight:800;text-anchor:middle}
+.out rect{stroke:var(--red);stroke-width:3}
+.out{animation:fade .75s ease-in forwards}
+@keyframes fade{0%{opacity:1}55%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-14px)}}
+@media(prefers-reduced-motion:reduce){.out{animation:none}html{scroll-behavior:auto}}
+/* content */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.alt{background:var(--tint)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.expr{font-size:clamp(38px,6vw,58px);font-weight:800;display:flex;flex-wrap:wrap;gap:.08em .25em;align-items:flex-end;margin:8px 0 6px;line-height:1}
+.expr span{display:inline-flex;flex-direction:column;align-items:center;gap:8px}
+.expr small{font-size:13px;font-weight:600;letter-spacing:0;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.c1{color:var(--red)}.c1 small{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.c2{color:var(--pen)}.c2 small{background:color-mix(in srgb,var(--pen) 14%,transparent)}
+.c3{color:var(--ink)}.c3 small{background:var(--hl)}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px}
+dt{font-weight:800}
+dd{margin:0}
+.fruit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:18px;margin:10px 0}
+.chip{border-radius:8px;padding:4px 10px;font-weight:700;white-space:nowrap}
+.ca{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.cb{background:color-mix(in srgb,var(--pen) 16%,transparent);color:var(--pen)}
+.area{display:grid;grid-template-columns:2.2em 3fr 1.7fr;grid-template-rows:2em 3fr 1.9fr;height:250px;max-width:380px;gap:4px;font-weight:800;font-size:20px}
+.area div{display:grid;place-items:center;border-radius:6px}
+.area .h{color:var(--soft);font-size:17px}
+.a1{background:color-mix(in srgb,var(--pen) 30%,var(--card))}
+.a2{background:color-mix(in srgb,var(--pen) 16%,var(--card))}
+.a3{background:var(--hl)}
+ol.st{margin:8px 0 12px;padding-left:1.3em}
+ol.st li{margin-bottom:6px}
+.rule{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:14px 0}
+.notas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.nota{background:var(--card);border:1px dashed var(--soft);border-radius:4px;padding:14px 16px;font-size:15.5px}
+.nota b{display:block;margin-bottom:6px}
+.nota .r{display:flex;justify-content:space-between;gap:8px}
+.nota .tot{border-top:1px dashed var(--soft);margin-top:6px;padding-top:6px;font-weight:800}
+.ids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ids .m{white-space:normal}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.tips h3{margin-top:0}
+/* latihan */
+.lat{background:light-dark(#fffbe3,#16150e)}
+.meter{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:18px 0 8px}
+.meter a{display:grid;place-items:center;height:44px;border-radius:8px;text-decoration:none;font-weight:800;color:var(--ink);border:2px solid var(--line);background:var(--card)}
+.meter a.ok{background:var(--pen);border-color:var(--pen);color:light-dark(#fff,#0d1230)}
+.meter a.no{border-color:var(--red);color:var(--red)}
+.lv{display:grid;grid-template-columns:3fr 4fr 3fr;gap:6px;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.lv span{border-top:4px solid;padding-top:4px}
+.lv .l1{border-color:var(--pen)}.lv .l2{border-color:#e8b400}.lv .l3{border-color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 6px}
+.score{font-size:18px;font-weight:800}
+.qs{display:grid;gap:16px;margin-top:10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.qh{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.qn{font-family:Kalam,cursive;font-size:30px;font-weight:700;color:var(--pen);line-height:1}
+.tag{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px}
+.t1{background:color-mix(in srgb,var(--pen) 15%,transparent);color:var(--pen)}
+.t2{background:var(--hl)}
+.t3{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
+.q .txt{font-size:17px;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:8px}
+.q.long .opts{grid-template-columns:minmax(0,1fr)}
+.opts button{background:var(--card);color:var(--ink);border:1.5px solid var(--line);text-align:left;font-weight:400;display:flex;gap:10px;align-items:baseline}
+.opts button b{color:var(--pen)}
+.opts button:hover{border-color:var(--pen)}
+.opts button.ok{border-color:var(--pen);background:color-mix(in srgb,var(--pen) 12%,var(--card))}
+.opts button.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card))}
+.fb{min-height:1.6em;margin:10px 0 4px;font-weight:700}
+.fb.ok{color:var(--pen)}.fb.no{color:var(--red)}
+details{margin-top:6px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--pen);min-height:36px;display:flex;align-items:center}
+summary:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
+.key{font-weight:800}
+/* pengajar */
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sched li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid #ffffff33}
+.sched .t{font-weight:800;font-size:20px;white-space:nowrap}
+.teach{background:var(--field);color:#fff}
+.teach p,.teach li{color:#eef1ff}
+.teach .hand{color:#ffd8d8}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft)}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;border-top:1px solid var(--line)}.two,.tips{grid-template-columns:minmax(0,1fr)}.ids{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:300px}.notas{grid-template-columns:minmax(0,1fr)}.meter{grid-template-columns:repeat(5,minmax(0,1fr))}.lv{display:none}.sched li{grid-template-columns:6em minmax(0,1fr)}.q{padding:16px}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
+</style>
+</head>
+<body>
+
+<section class="band hero" id="mulai">
+ <div class="in">
+  <h1>Aljabar dari nol</h1>
+  <p>Materi coaching clinic SNBT. Kita mulai dari "apa itu <i>x</i>?", lanjut ke cara menghitung, lalu trik soal SNBT, dan ditutup 10 soal latihan dari mudah ke sulit.</p>
+  <nav class="nav" aria-label="Bagian materi">
+   <a href="#istilah">Istilah</a><a href="#sederhana">Menyederhanakan</a><a href="#persamaan">Persamaan</a><a href="#spldv">Dua variabel</a><a href="#trik">Rumus &amp; trik SNBT</a><a href="#latihan">10 soal latihan</a><a href="#pengajar">Untuk pengajar</a>
+  </nav>
+  <div class="lab">
+   <div class="fig"><svg id="scale" role="img" aria-label="Timbangan: kotak x dan beban satuan di kiri, beban satuan di kanan"></svg></div>
+   <div class="panel">
+    <div class="stepn" id="stepn">Langkah 1 dari 3</div>
+    <div class="eq" id="eq">2<i>x</i> + 3 = 11</div>
+    <p class="note" id="note"></p>
+    <p class="hand">Aljabar itu seperti timbangan. Apa pun yang kamu lakukan di kiri, lakukan juga di kanan.</p>
+    <div class="btns"><button id="next" type="button">Ambil 3 dari kedua sisi</button><button id="reset" type="button" class="ghost">Ulang</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="istilah">
+ <div class="in two">
+  <div>
+   <h2>Huruf dalam aljabar hanyalah angka yang belum diketahui</h2>
+   <p>Bayangkan temanmu berkata: "Aku memikirkan sebuah angka. Kalau kukali 2 lalu kutambah 3, hasilnya 11." Angka rahasia itu kita sebut <i class="v">x</i>. Kalimat tadi ditulis <span class="nw"><b>2<i>x</i> + 3 = 11</b></span>. Itulah aljabar: kalimat matematika yang memakai huruf untuk angka yang belum kita tahu.</p>
+   <p>Kalau ditulis <b>2<i>x</i></b>, artinya 2 × <i>x</i>. Tanda kali biasanya tidak ditulis.</p>
+   <div class="expr" aria-label="3x kuadrat tambah 5x kurang 7">
+    <span class="c1">3<small>koefisien</small></span><span class="c2"><span><i>x</i><sup style="font-size:.5em">2</sup></span><small>variabel &amp; pangkat</small></span><span class="c3">+ 5<i>x</i><small>suku</small></span><span class="c1">− 7<small>konstanta</small></span>
+   </div>
+  </div>
+  <div class="box">
+   <dl>
+    <dt>Variabel</dt><dd>Huruf pengganti angka yang belum diketahui: <i>x</i>, <i>y</i>, <i>a</i>, <i>b</i>.</dd>
+    <dt>Koefisien</dt><dd>Angka yang menempel di depan variabel. Pada 5<i>x</i>, koefisiennya 5.</dd>
+    <dt>Konstanta</dt><dd>Angka yang berdiri sendiri, tanpa huruf. Pada contoh di kiri: −7.</dd>
+    <dt>Suku</dt><dd>Bagian yang dipisahkan tanda + atau −. Contoh di kiri punya 3 suku: 3<i>x</i><sup>2</sup>, 5<i>x</i>, dan −7.</dd>
+    <dt>Suku sejenis</dt><dd>Suku dengan huruf <b>dan</b> pangkat yang sama. 3<i>x</i> dan 7<i>x</i> sejenis. 3<i>x</i> dan 3<i>x</i><sup>2</sup> <b>tidak</b> sejenis.</dd>
+   </dl>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="sederhana">
+ <div class="in">
+  <h2>Menyederhanakan: kumpulkan yang sejenis, lalu buka kurung</h2>
+  <div class="two">
+   <div>
+    <h3>1. Jumlahkan suku sejenis, seperti menghitung buah</h3>
+    <p>Anggap <i>x</i> = apel dan <i>y</i> = jeruk. Apel hanya bisa dijumlah dengan apel.</p>
+    <div class="fruit"><span class="chip ca">3 apel</span>+<span class="chip cb">2 jeruk</span>+<span class="chip ca">4 apel</span>=<span class="chip ca">7 apel</span>+<span class="chip cb">2 jeruk</span></div>
+    <p class="m">3<i>x</i> + 2<i>y</i> + 4<i>x</i> = 7<i>x</i> + 2<i>y</i></p>
+    <p class="hand">Hanya koefisiennya yang dijumlah. Hurufnya tetap.</p>
+
+    <h3>2. Buka kurung: kalikan ke semua isi kurung</h3>
+    <p>Angka di luar kurung harus "menyapa" setiap suku di dalam kurung.</p>
+    <p class="m">3(2<i>x</i> − 5) = 6<i>x</i> − 15</p>
+    <div class="rule"><b>Hati-hati tanda minus.</b> −2(<i>x</i> − 4) = −2<i>x</i> <mark>+ 8</mark>, karena minus × minus = plus.</div>
+   </div>
+   <div>
+    <h3>3. Kali dua kurung: pakai kotak luas</h3>
+    <p>(<i>x</i> + 3)(<i>x</i> + 2) bisa digambar sebagai persegi panjang. Luasnya = jumlah semua kotak kecil.</p>
+    <div class="area" aria-label="Kotak luas: x kali x, x kali 2, 3 kali x, 3 kali 2">
+     <div></div><div class="h"><i>x</i></div><div class="h">+2</div>
+     <div class="h"><i>x</i></div><div class="a1"><span><i>x</i><sup>2</sup></span></div><div class="a2">2<i>x</i></div>
+     <div class="h">+3</div><div class="a2">3<i>x</i></div><div class="a3">6</div>
+    </div>
+    <p class="m" style="margin-top:12px">= <i>x</i><sup>2</sup> + 5<i>x</i> + 6</p>
+    <p><b>Jalan pintas:</b> (<i>x</i> + <i>a</i>)(<i>x</i> + <i>b</i>) = <i>x</i><sup>2</sup> + (<i>a</i>+<i>b</i>)<i>x</i> + <i>ab</i>. Angka tengah = <mark>dijumlah</mark>, angka belakang = <mark>dikali</mark>.</p>
+    <p><b>Kebalikannya (memfaktorkan):</b> <i>x</i><sup>2</sup> + 5<i>x</i> + 6 → cari dua angka yang dikali hasilnya 6 dan dijumlah hasilnya 5. Ketemu 2 dan 3, jadi (<i>x</i> + 2)(<i>x</i> + 3).</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="persamaan">
+ <div class="in two">
+  <div>
+   <h2>Persamaan: cari isi kotak dengan menjaga timbangan tetap seimbang</h2>
+   <p>Tanda "=" berarti kiri dan kanan sama berat. Tujuan kita: membuat <i>x</i> sendirian di satu sisi.</p>
+   <ol class="st">
+    <li>Buang dulu angka yang <b>ditambah/dikurang</b> (lawan operasinya di kedua sisi).</li>
+    <li>Lalu buang angka yang <b>mengali</b> <i>x</i> (bagi kedua sisi).</li>
+    <li>Cek jawabanmu dengan memasukkan kembali ke soal.</li>
+   </ol>
+   <p class="hand">Jalan pintas "pindah ruas": pindah ke seberang = ganti tanda. Tambah jadi kurang, kali jadi bagi.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">Contoh: 3<i>x</i> − 4 = 11</h3>
+   <ol class="st">
+    <li>Tambah 4 di kedua sisi: <span class="nw">3<i>x</i> = 15</span></li>
+    <li>Bagi 3 di kedua sisi: <span class="nw"><b><i>x</i> = 5</b></span></li>
+    <li>Cek: <span class="nw">3 × 5 − 4 = 11</span> ✓</li>
+   </ol>
+   <h3>Contoh: 5<i>x</i> + 2 = 2<i>x</i> + 14</h3>
+   <ol class="st">
+    <li>Kumpulkan <i>x</i> di kiri (kurangi 2<i>x</i>): <span class="nw">3<i>x</i> + 2 = 14</span></li>
+    <li>Kurangi 2: <span class="nw">3<i>x</i> = 12</span>, maka <span class="nw"><b><i>x</i> = 4</b></span></li>
+    <li>Cek: kiri 22, kanan 22 ✓</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="spldv">
+ <div class="in two">
+  <div>
+   <h2>Dua huruf, dua persamaan: bandingkan dua nota belanja</h2>
+   <p>Kamu tidak tahu harga bakso dan es teh. Tapi kamu punya dua nota:</p>
+   <div class="notas">
+    <div class="nota"><b>Nota 1</b><div class="r"><span>2 bakso</span></div><div class="r"><span>1 es teh</span></div><div class="r tot"><span>Total</span><span class="nw">Rp25.000</span></div></div>
+    <div class="nota"><b>Nota 2</b><div class="r"><span>1 bakso</span></div><div class="r"><span>1 es teh</span></div><div class="r tot"><span>Total</span><span class="nw">Rp15.000</span></div></div>
+   </div>
+   <p>Bedanya hanya <b>1 bakso</b>, dan selisih harganya Rp10.000. Jadi 1 bakso = <b class="nw">Rp10.000</b>, dan es teh = 15.000 − 10.000 = <b class="nw">Rp5.000</b>. Cara ini namanya <mark>eliminasi</mark>: dua persamaan dikurangkan supaya satu huruf hilang.</p>
+  </div>
+  <div class="box">
+   <h3 style="margin-top:0">Versi aljabarnya</h3>
+   <p class="m">2<i>b</i> + <i>t</i> = 25.000<br><i>b</i> + <i>t</i> = 15.000</p>
+   <p>Kurangkan atas − bawah: <span class="nw"><b><i>b</i> = 10.000</b></span>. Masukkan ke persamaan bawah: <span class="nw"><i>t</i> = 5.000</span>.</p>
+   <h3>Kadang lebih enak dijumlahkan</h3>
+   <p class="m"><i>x</i> + <i>y</i> = 10<br><i>x</i> − <i>y</i> = 4</p>
+   <p>Jumlahkan: <span class="nw">2<i>x</i> = 14</span>, jadi <span class="nw"><i>x</i> = 7</span>. Lalu <span class="nw"><i>y</i> = 10 − 7 = 3</span>.</p>
+   <p class="hand">Pilih jumlah atau kurang: yang mana yang membuat satu huruf hilang.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="trik">
+ <div class="in">
+  <h2>Tiga rumus yang paling sering menolong di SNBT</h2>
+  <p>Aljabar paling banyak muncul di subtes Pengetahuan Kuantitatif dan Penalaran Matematika. Hafalkan tiga bentuk ini:</p>
+  <div class="ids">
+   <div class="box"><p class="m">(<i>a</i> + <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> + 2<i>ab</i> + <i>b</i><sup>2</sup></p><p>Bukan <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>. Ingat kotak luas: ada dua kotak <i>ab</i> di tengah.</p></div>
+   <div class="box"><p class="m">(<i>a</i> − <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> − 2<i>ab</i> + <i>b</i><sup>2</sup></p><p>Sama seperti di sebelah, hanya tanda tengahnya minus.</p></div>
+   <div class="box"><p class="m"><i>a</i><sup>2</sup> − <i>b</i><sup>2</sup> = (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>)</p><p>Senjata angka besar: 51<sup>2</sup> − 49<sup>2</sup> = 2 × 100 = <b>200</b>, tanpa mengkuadratkan.</p></div>
+  </div>
+  <div class="tips">
+   <div class="box"><h3>Trik 1: ganti huruf dengan angka</h3><p>Bingung menyederhanakan? Pilih <i>x</i> = 2 (hindari 0 dan 1), hitung soal dan tiap pilihan jawaban. Pilihan yang hasilnya sama, itulah jawabannya.</p></div>
+   <div class="box"><h3>Trik 2: masukkan pilihan jawaban</h3><p>Untuk persamaan, coba masukkan pilihan A–E ke soal. Yang membuat kiri = kanan adalah jawabannya. Sering lebih cepat daripada menghitung dari nol.</p></div>
+   <div class="box"><h3>Trik 3: cari bentuk utuhnya</h3><p>Soal minta 2<i>x</i> + 2<i>y</i>? Kamu cukup tahu <i>x</i> + <i>y</i>, tidak perlu <i>x</i> dan <i>y</i> satu per satu. Lihat soal nomor 9 dan 10.</p></div>
+   <div class="box"><h3>Trik 4: soal kecukupan data</h3><p>SNBT sering bertanya "apakah informasi (1) dan (2) cukup?". Kamu <b>tidak</b> harus menghitung jawaban akhir, cukup putuskan: bisa ketemu satu jawaban pasti atau tidak.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band lat" id="latihan">
+ <div class="in">
+  <h2>10 soal latihan, dari mudah ke sulit</h2>
+  <p>Klik pilihan jawaban. Kalau belum tepat, coba lagi atau buka pembahasannya.</p>
+  <div class="lv" aria-hidden="true"><span class="l1">Mudah (1–3)</span><span class="l2">Sedang (4–7)</span><span class="l3">Sulit (8–10)</span></div>
+  <nav class="meter" id="meter" aria-label="Lompat ke soal"></nav>
+  <div class="bar"><span class="score" id="score">0 dari 10 dijawab benar</span><span class="btns" style="margin:0"><button type="button" class="ghost" id="all">Buka semua pembahasan</button><button type="button" class="ghost" id="clear">Ulang semua</button></span></div>
+  <div class="qs" id="qs"></div>
+ </div>
+</section>
+
+<section class="band teach" id="pengajar">
+ <div class="in two">
+  <div>
+   <h2>Untuk pengajar: alur 90 menit</h2>
+   <p>Saran pembagian waktu. Kalau siswa masih kesulitan, potong waktu bagian rumus, jangan bagian persamaan.</p>
+   <p class="hand">Mulai dengan permainan "tebak angka". Begitu siswa menebak, tulis tebakannya sebagai persamaan di papan.</p>
+  </div>
+  <ol class="sched">
+   <li><span class="t">0–10′</span><span>Pemanasan tebak angka, perkenalan <i>x</i> sebagai kotak misteri.</span></li>
+   <li><span class="t">10–25′</span><span>Istilah dan suku sejenis (analogi apel dan jeruk).</span></li>
+   <li><span class="t">25–40′</span><span>Buka kurung dan kotak luas untuk perkalian dua kurung.</span></li>
+   <li><span class="t">40–55′</span><span>Persamaan dengan timbangan di atas. Siswa menebak langkah berikutnya.</span></li>
+   <li><span class="t">55–65′</span><span>Dua variabel dengan nota belanja.</span></li>
+   <li><span class="t">65–75′</span><span>Tiga rumus dan empat trik SNBT.</span></li>
+   <li><span class="t">75–90′</span><span>Latihan 10 soal. Bahas bersama nomor 8–10.</span></li>
+  </ol>
+ </div>
+</section>
+<footer>Materi dan soal latihan disusun untuk latihan, bukan soal resmi SNBT.</footer>
+
+<script>
+{
+const $=q=>document.querySelector(q);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ST=[
+ {L:{x:2,c:3},R:{x:0,c:11},eq:'2<i>x</i> + 3 = 11',note:'Kotak biru = <b><i>x</i></b>, angka yang belum kita tahu. Beban abu-abu = 1. Timbangan seimbang: kiri sama berat dengan kanan.'},
+ {L:{x:2,c:0},R:{x:0,c:8},eq:'2<i>x</i> = 8',note:'Kita ambil 3 beban dari <b>kedua</b> sisi. Timbangan tetap seimbang. Sekarang 2 kotak seberat 8.'},
+ {L:{x:1,c:0},R:{x:0,c:4},eq:'<i>x</i> = 4',note:'Bagi kedua sisi jadi 2 bagian sama. Satu kotak seberat 4. Ketemu: <b><i>x</i> = 4</b>. Cek: 2 × 4 + 3 = 11 ✓'}
+];
+const ACT=['Ambil 3 dari kedua sisi','Bagi kedua sisi dengan 2'];
+let step=0,leaving=null,busy=false;
+const s=$('#scale');
+const list=(side,lv)=>{const a=[];for(let i=0;i<side.x;i++)a.push({t:'x',out:!!lv&&i>=side.x-lv.x});for(let i=0;i<side.c;i++)a.push({t:'c',out:!!lv&&i>=side.c-lv.c});return a};
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const cx=W/2,panW=Math.min(W*0.34,280),span=Math.min(W/2-panW/2-14,330),beamY=H-88,plateY=beamY-28;
+ const per=W<420?4:W<600?5:6,gap=4,u=Math.min(40,(panW-12-(per-1)*gap)/per);
+ const st=ST[step];
+ let g=`<ellipse cx="${cx}" cy="${H-16}" rx="${Math.max(70,span*0.45)}" ry="7" class="sh"/>`;
+ g+=`<path d="M${cx-62} ${H-18}L${cx+62} ${H-18}L${cx+34} ${H-42}L${cx-34} ${H-42}Z" class="base"/>`;
+ g+=`<rect x="${cx-7}" y="${beamY}" width="14" height="${H-42-beamY}" class="post"/>`;
+ g+=`<rect x="${cx-span}" y="${beamY-6}" width="${span*2}" height="12" rx="6" class="beam"/>`;
+ g+=`<path d="M${cx} ${beamY-2}L${cx+15} ${beamY+22}L${cx-15} ${beamY+22}Z" class="piv"/>`;
+ g+=`<text x="${cx}" y="${plateY-24}" class="eqs">=</text>`;
+ [['L',-1,'Kiri'],['R',1,'Kanan']].forEach(([k,d,lab])=>{
+  const px=cx+d*span;
+  g+=`<rect x="${px-4}" y="${plateY}" width="8" height="${beamY-plateY}" class="post"/>`;
+  g+=`<rect x="${px-panW/2}" y="${plateY-6}" width="${panW}" height="11" rx="5" class="plate"/><line x1="${px-panW/2+8}" x2="${px+panW/2-8}" y1="${plateY-4}" y2="${plateY-4}" class="plateL"/>`;
+  g+=`<text x="${px}" y="${beamY+34}" class="side">${lab}</text>`;
+  const it=list(st[k],leaving&&leaving[k]);
+  const rows=[];let row=[],rw=0;const maxW=panW-12;
+  it.forEach(o=>{o.w=o.t==='x'?u*1.5:u;o.h=o.t==='x'?u*1.5:u;if(row.length&&rw+o.w>maxW){rows.push(row);row=[];rw=0}row.push(o);rw+=o.w+gap});
+  if(row.length)rows.push(row);
+  let y=plateY-6;
+  rows.forEach(r=>{
+   const rh=Math.max(...r.map(o=>o.h)),tw=r.reduce((a,o)=>a+o.w,0)+gap*(r.length-1);
+   let x=px-tw/2;
+   r.forEach(o=>{
+    const oy=y-o.h;
+    const cls=o.out?' class="out"':'';
+    if(o.t==='x')g+=`<g${cls}><rect x="${x}" y="${oy}" width="${o.w}" height="${o.h}" rx="5" class="xb"/><text x="${x+o.w/2}" y="${oy+o.h/2}" class="xt" font-size="${Math.round(o.h*0.55)}">x</text></g>`;
+    else g+=`<g${cls}><rect x="${x+1}" y="${oy+2}" width="${o.w-2}" height="${o.h-2}" rx="${u*0.28}" class="wt"/><text x="${x+o.w/2}" y="${oy+o.h/2+1}" class="wl" font-size="${Math.max(13,Math.round(u*0.5))}">1</text></g>`;
+    x+=o.w+gap;
+   });
+   y-=rh+gap;
+  });
+ });
+ s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const render=()=>{
+ draw();
+ $('#eq').innerHTML=ST[step].eq;$('#note').innerHTML=ST[step].note;
+ $('#stepn').textContent='Langkah '+(step+1)+' dari 3';
+ const n=$('#next');n.disabled=step>=2||busy;n.textContent=step<2?ACT[step]:'Selesai, x = 4';
+};
+$('#next').addEventListener('click',()=>{
+ if(step>=2||busy)return;
+ const a=ST[step],b=ST[step+1];
+ leaving={L:{x:a.L.x-b.L.x,c:a.L.c-b.L.c},R:{x:0,c:a.R.c-b.R.c}};
+ busy=true;render();
+ setTimeout(()=>{leaving=null;busy=false;step++;render()},reduce?0:760);
+});
+$('#reset').addEventListener('click',()=>{if(busy)return;step=0;render()});
+
+const Q=[
+ {lv:1,q:'Bentuk paling sederhana dari 3<i>x</i> + 5<i>x</i> − 2<i>x</i> adalah …',o:['10<i>x</i>','6<i>x</i>','4<i>x</i>','6','8<i>x</i>'],a:1,
+  p:['Ketiganya suku sejenis (semua memuat <i>x</i>), jadi cukup hitung koefisiennya.','3 + 5 − 2 = 6.','Hurufnya tetap: <b>6<i>x</i></b>.'],t:'Pilihan D (6) salah karena huruf <i>x</i>-nya hilang.'},
+ {lv:1,q:'Jika <i>x</i> = 4, nilai 2<i>x</i><sup>2</sup> − 3<i>x</i> + 1 adalah …',o:['21','17','25','13','53'],a:0,
+  p:['Ganti setiap <i>x</i> dengan 4: 2 × 4<sup>2</sup> − 3 × 4 + 1.','Pangkat dulu: 4<sup>2</sup> = 16, lalu 2 × 16 = 32.','32 − 12 + 1 = <b>21</b>.'],t:'2<i>x</i><sup>2</sup> artinya 2 × (<i>x</i> × <i>x</i>), bukan (2<i>x</i>)<sup>2</sup>. Yang salah itu mendapat 53.'},
+ {lv:1,q:'Bentuk sederhana dari 4(2<i>a</i> − 3) − 2(<i>a</i> − 5) adalah …',o:['6<i>a</i> − 22','10<i>a</i> − 2','6<i>a</i> + 2','6<i>a</i> − 2','6<i>a</i> − 7'],a:3,
+  p:['Buka kurung pertama: 4(2<i>a</i> − 3) = 8<i>a</i> − 12.','Buka kurung kedua, ingat −2 ikut dikalikan: −2(<i>a</i> − 5) = −2<i>a</i> + 10.','Gabungkan: 8<i>a</i> − 2<i>a</i> − 12 + 10 = <b>6<i>a</i> − 2</b>.'],t:'Minus × minus = plus. Yang lupa ini akan mendapat 6<i>a</i> − 22.'},
+ {lv:2,q:'Jika 5<i>x</i> − 7 = 2<i>x</i> + 8, maka nilai 2<i>x</i> + 1 adalah …',o:['9','5','11','13','15'],a:2,
+  p:['Kumpulkan <i>x</i> di kiri: 5<i>x</i> − 2<i>x</i> − 7 = 8, jadi 3<i>x</i> − 7 = 8.','Tambah 7: 3<i>x</i> = 15, maka <i>x</i> = 5.','Yang ditanya 2<i>x</i> + 1 = 2 × 5 + 1 = <b>11</b>.'],t:'Baca lagi yang ditanya. Pilihan B (5) adalah nilai <i>x</i>, bukan 2<i>x</i> + 1.'},
+ {lv:2,q:'Umur Ayah sekarang 3 kali umur Budi. Lima tahun lagi, jumlah umur mereka 58 tahun. Umur Budi sekarang adalah … tahun.',o:['12','10','14','16','11'],a:0,
+  p:['Misalkan umur Budi sekarang = <i>b</i>, maka umur Ayah = 3<i>b</i>.','Lima tahun lagi: Budi <i>b</i> + 5, Ayah 3<i>b</i> + 5. Jumlahnya: 4<i>b</i> + 10 = 58.','4<i>b</i> = 48, jadi <i>b</i> = <b>12</b>. Cek: 17 + 41 = 58 ✓'],t:'Lima tahun lagi, <b>dua orang</b> sama-sama bertambah 5 tahun, jadi totalnya bertambah 10.'},
+ {lv:2,q:'Hasil dari (<i>x</i> + 3)(<i>x</i> − 5) adalah …',o:['<i>x</i><sup>2</sup> + 2<i>x</i> − 15','<i>x</i><sup>2</sup> − 8<i>x</i> − 15','<i>x</i><sup>2</sup> − 2<i>x</i> + 15','<i>x</i><sup>2</sup> + 8<i>x</i> − 15','<i>x</i><sup>2</sup> − 2<i>x</i> − 15'],a:4,
+  p:['Pakai jalan pintas (<i>x</i> + <i>a</i>)(<i>x</i> + <i>b</i>) dengan <i>a</i> = 3 dan <i>b</i> = −5.','Angka tengah (dijumlah): 3 + (−5) = −2.','Angka belakang (dikali): 3 × (−5) = −15. Hasil: <b><i>x</i><sup>2</sup> − 2<i>x</i> − 15</b>.'],t:'Bisa juga pakai kotak luas: <i>x</i><sup>2</sup>, −5<i>x</i>, 3<i>x</i>, −15.'},
+ {lv:2,q:'Diketahui 2<i>x</i> + <i>y</i> = 11 dan <i>x</i> − <i>y</i> = 1. Nilai 3<i>x</i> − 2<i>y</i> adalah …',o:['12','6','7','9','3'],a:1,
+  p:['Jumlahkan kedua persamaan supaya <i>y</i> hilang: 3<i>x</i> = 12, jadi <i>x</i> = 4.','Masukkan ke <i>x</i> − <i>y</i> = 1: 4 − <i>y</i> = 1, jadi <i>y</i> = 3.','3<i>x</i> − 2<i>y</i> = 12 − 6 = <b>6</b>.'],t:'Pilihan A (12) adalah <i>x</i> × <i>y</i>, jebakan untuk yang terburu-buru.'},
+ {lv:3,q:'Nilai dari 2027<sup>2</sup> − 2025<sup>2</sup> adalah …',o:['4','4052','8100','8104','8108'],a:3,
+  p:['Jangan dikuadratkan! Pakai <i>a</i><sup>2</sup> − <i>b</i><sup>2</sup> = (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>).','<i>a</i> − <i>b</i> = 2027 − 2025 = 2, dan <i>a</i> + <i>b</i> = 4052.','2 × 4052 = <b>8104</b>.'],t:'Ciri soalnya: dua angka besar yang dikuadratkan lalu dikurangkan.'},
+ {lv:3,q:'Jika <i>a</i> + <i>b</i> = 7 dan <i>ab</i> = 10, maka nilai <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> adalah …',o:['49','39','29','69','9'],a:2,
+  p:['Kita tahu (<i>a</i> + <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> + 2<i>ab</i> + <i>b</i><sup>2</sup>.','Jadi <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = (<i>a</i> + <i>b</i>)<sup>2</sup> − 2<i>ab</i> = 49 − 20.','Hasilnya <b>29</b>. Cek: <i>a</i> = 5, <i>b</i> = 2 → 25 + 4 = 29 ✓'],t:'Pilihan A (49) muncul kalau mengira (<i>a</i> + <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>.'},
+ {lv:3,long:1,q:'Berapakah nilai 2<i>x</i> + 2<i>y</i> − 5?<br>(1) <i>x</i> + <i>y</i> = 8<br>(2) <i>x</i> − <i>y</i> = 2<br>Putuskan apakah pernyataan (1) dan (2) cukup untuk menjawab pertanyaan.',
+  o:['Pernyataan (1) SAJA cukup, tetapi pernyataan (2) SAJA tidak cukup.','Pernyataan (2) SAJA cukup, tetapi pernyataan (1) SAJA tidak cukup.','DUA pernyataan BERSAMA-SAMA cukup, tetapi SATU pernyataan SAJA tidak cukup.','Pernyataan (1) SAJA cukup dan pernyataan (2) SAJA cukup.','Pernyataan (1) dan (2) TIDAK cukup.'],a:0,
+  p:['Ubah bentuk yang ditanya: 2<i>x</i> + 2<i>y</i> − 5 = 2(<i>x</i> + <i>y</i>) − 5. Kita hanya butuh <i>x</i> + <i>y</i>.','Pernyataan (1): <i>x</i> + <i>y</i> = 8 → 2 × 8 − 5 = 11. Satu jawaban pasti, jadi <b>cukup</b>.','Pernyataan (2): <i>x</i> − <i>y</i> = 2 bisa <i>x</i> = 3, <i>y</i> = 1 (hasil 3) atau <i>x</i> = 5, <i>y</i> = 3 (hasil 11). Jawaban berbeda-beda, jadi <b>tidak cukup</b>.','Kesimpulan: <b>A</b>.'],t:'Banyak siswa memilih C karena refleks mencari <i>x</i> dan <i>y</i>. Lihat dulu bentuk utuh yang ditanya.'}
+];
+const L=['A','B','C','D','E'],TAG=['','Mudah','Sedang','Sulit'];
+let ans={};
+const qs=$('#qs');
+qs.innerHTML=Q.map((x,i)=>`<article class="q${x.long?' long':''}" id="soal-${i+1}">
+ <div class="qh"><span class="qn">${i+1}.</span><span class="tag t${x.lv}">${TAG[x.lv]}</span></div>
+ <div class="txt">${x.q}</div>
+ <div class="opts">${x.o.map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}"><b>${L[j]}.</b><span>${o}</span></button>`).join('')}</div>
+ <div class="fb" id="fb-${i}" aria-live="polite"></div>
+ <details><summary>Lihat pembahasan</summary><ol class="st">${x.p.map(t=>`<li>${t}</li>`).join('')}</ol><p class="key">Kunci: ${L[x.a]}</p><p class="hand">${x.t}</p></details>
+</article>`).join('');
+const upd=()=>{
+ let ok=0,done=0;
+ Q.forEach((x,i)=>{
+  const c=ans[i],card=$('#soal-'+(i+1));
+  card.querySelectorAll('.opts button').forEach(b=>{const j=+b.dataset.o;b.className=c===j?(j===x.a?'ok':'no'):'';b.setAttribute('aria-pressed',c===j)});
+  const fb=$('#fb-'+i);
+  if(c===undefined){fb.textContent='';fb.className='fb'}
+  else if(c===x.a){fb.textContent='✓ Benar!';fb.className='fb ok';ok++;done++}
+  else{fb.textContent='✗ Belum tepat. Coba lagi atau buka pembahasan.';fb.className='fb no';done++}
+ });
+ $('#meter').innerHTML=Q.map((x,i)=>`<a href="#soal-${i+1}" class="${ans[i]===undefined?'':ans[i]===x.a?'ok':'no'}" aria-label="Soal ${i+1}">${i+1}</a>`).join('');
+ $('#score').textContent=ok+' dari 10 dijawab benar'+(done>ok?', '+(done-ok)+' masih salah':'');
+};
+qs.addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;ans[+b.dataset.q]=+b.dataset.o;upd()});
+$('#all').addEventListener('click',e=>{const ds=[...document.querySelectorAll('#qs details')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);e.currentTarget.textContent=open?'Tutup semua pembahasan':'Buka semua pembahasan'});
+$('#clear').addEventListener('click',()=>{ans={};upd()});
+const start=d=>{if(d&&typeof d.step==='number'&&d.step>=0&&d.step<=2)step=d.step;if(d&&d.ans&&typeof d.ans==='object')ans=d.ans;render();upd()};
+window.claude?.hot?.snapshot?.(()=>({step,ans}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
