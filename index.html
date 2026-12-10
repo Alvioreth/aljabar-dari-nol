@@ -151,7 +151,7 @@ footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft)}
 @media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}.panel{border-left:0;border-top:1px solid var(--line)}.two,.tips{grid-template-columns:minmax(0,1fr)}.ids{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fig{min-height:300px}.notas{grid-template-columns:minmax(0,1fr)}.meter{grid-template-columns:repeat(5,minmax(0,1fr))}.lv{display:none}.sched li{grid-template-columns:6em minmax(0,1fr)}.q{padding:16px}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:6px}}
 .solution h4{margin:1.1em 0 .3em;color:#173851}.solution ol{padding-left:1.6em}.solution li{padding-left:.25em;margin-bottom:1em}.solution p{margin:.3em 0}.equation{overflow-x:auto;padding:.65em .3em;max-width:100%;font-size:1.12em;color:#142c42}.equation math{font-family:math}.q,.solution,.solution li{min-width:0}.pad canvas{width:100%;height:clamp(180px,30vh,320px);display:block;touch-action:none;background-color:#fff;background-image:radial-gradient(#c4d0de 1px,transparent 1px);background-size:18px 18px;border-radius:.5rem;cursor:crosshair}.pad small{display:block;margin:.6em 0}.pad button:disabled{opacity:.5}.pad .btns{margin:.6em 0}
-</style>
+.ink-tools{display:flex;align-items:center;flex-wrap:wrap;gap:.7em;margin:.7em 0}.ink-tools select{font:inherit;padding:.3em;border-radius:.4em}.ink-tools button[aria-pressed=true]{background:#173851;color:white}.tool-status{font-size:.85em}</style>
 </head>
 <body>
 
@@ -432,29 +432,37 @@ qs.innerHTML=Q.map((x,i)=>`<article class="q${x.long?' long':''}" id="soal-${i+1
  <div class="txt">${x.q}</div>
  <div class="opts">${x.o.map((o,j)=>`<button type="button" data-q="${i}" data-o="${j}"><b>${L[j]}.</b><span>${o}</span></button>`).join('')}</div>
  <div class="fb" id="fb-${i}" aria-live="polite"></div>
- <details class="pad"><summary>✎ Oret-oret</summary><small>Gunakan jari, pena, atau mouse. Coretan tersimpan di browser ini untuk soal ini.</small><canvas aria-label="Papan oret-oret soal ${i+1}"></canvas><div class="btns"><button class="ghost undo" type="button">Batalkan goresan</button><button class="ghost wipe" type="button">Hapus coretan</button></div></details>
+ <details class="pad"><summary>✎ Oret-oret</summary><small>Gunakan jari, pena, atau mouse. Coretan tersimpan di browser ini untuk soal ini.</small><div class="ink-tools"><label>Warna pena <select aria-label="Warna pena"><option value="#173851">Biru tua</option><option value="#bf2637">Merah</option><option value="#167344">Hijau</option><option value="#6e35a1">Ungu</option><option value="#111111">Hitam</option><option value="#185cc1">Biru</option></select></label><button type="button" class="eraser ghost" aria-pressed="false">Penghapus</button><span class="tool-status" aria-live="polite">Pena aktif</span></div><canvas aria-label="Papan oret-oret soal ${i+1}"></canvas><div class="btns"><button class="ghost undo" type="button">Urungkan</button></div></details>
  <details class="explanation"><summary>Lihat pembahasan</summary>${solutions[i]}<p class="key">Jawaban ${L[x.a]} · ${x.o[x.a]}</p><p class="hand">${x.t}</p></details>
 </article>`).join('');
 document.querySelectorAll('.pad').forEach((panel,index)=>{
- const canvas=panel.querySelector('canvas'),ctx=canvas.getContext('2d'), undo=panel.querySelector('.undo'), clear=panel.querySelector('.wipe');
+ const canvas=panel.querySelector('canvas'),ctx=canvas.getContext('2d'), undo=panel.querySelector('.undo'), color=panel.querySelector('select'), eraser=panel.querySelector('.eraser'), status=panel.querySelector('.tool-status');
  const key='aljabar-pad-v1-'+index;
  let strokes=[],active=null;
- try{const saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved)&&saved.every(s=>Array.isArray(s)&&s.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))))strokes=saved}catch{}
+ let erasing=false;
+ function selectTool(value){erasing=value;eraser.setAttribute('aria-pressed',String(value));status.textContent=value?'Penghapus aktif · gosok bagian yang ingin dihapus':'Pena aktif · '+color.selectedOptions[0].textContent}
+ color.onchange=()=>selectTool(false);
+ eraser.onclick=()=>selectTool(!erasing);
+ try{
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(Array.isArray(saved))strokes=saved.map(item=>Array.isArray(item)?{points:item,color:'#173851',erase:false}:item).filter(item=>item&&Array.isArray(item.points)&&item.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)));
+ }catch{}
  function paint(){
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
   const ratio=Math.min(window.devicePixelRatio||1,3);
   if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)}
   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);ctx.strokeStyle=ctx.fillStyle='#173851';ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';
-  for(const stroke of strokes){if(!stroke.length)continue;const [x,y]=stroke[0];ctx.beginPath();if(stroke.length===1){ctx.arc(x*w,y*h,1.2,0,2*Math.PI);ctx.fill()}else{ctx.moveTo(x*w,y*h);for(const [px,py] of stroke.slice(1))ctx.lineTo(px*w,py*h);ctx.stroke()}}
-  undo.disabled=clear.disabled=!strokes.length;
+  for(const action of strokes){const stroke=action.points;if(!stroke.length)continue;
+  ctx.globalCompositeOperation=action.erase?'destination-out':'source-over';ctx.strokeStyle=ctx.fillStyle=action.color;ctx.lineWidth=action.erase?18:2.4;const [x,y]=stroke[0];ctx.beginPath();if(stroke.length===1){ctx.arc(x*w,y*h,ctx.lineWidth/2,0,2*Math.PI);ctx.fill()}else{ctx.moveTo(x*w,y*h);for(const [px,py] of stroke.slice(1))ctx.lineTo(px*w,py*h);ctx.stroke()}}
+  ctx.globalCompositeOperation='source-over';undo.disabled=!strokes.length;
  }
  function save(){try{localStorage.setItem(key,JSON.stringify(strokes))}catch{panel.querySelector('small').textContent='Penyimpanan penuh. Coretan tersedia selama halaman ini terbuka.'}}
  function point(e){const r=canvas.getBoundingClientRect();return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]}
- canvas.onpointerdown=e=>{if(active!==null||e.button!==0)return;active=e.pointerId;canvas.setPointerCapture(active);strokes.push([point(e)]);paint()};
- canvas.onpointermove=e=>{if(e.pointerId!==active)return;strokes.at(-1).push(point(e));paint()};
+ canvas.onpointerdown=e=>{if(active!==null||e.button!==0)return;active=e.pointerId;canvas.setPointerCapture(active);strokes.push({points:[point(e)],color:color.value,erase:erasing});paint()};
+ canvas.onpointermove=e=>{if(e.pointerId!==active)return;strokes.at(-1).points.push(point(e));paint()};
  function finish(e){if(e.pointerId!==active)return;active=null;save()}
  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=finish;
- undo.onclick=()=>{strokes.pop();save();paint()};clear.onclick=()=>{if(confirm('Hapus semua coretan untuk soal ini?')){strokes=[];save();paint()}};
+ undo.onclick=()=>{strokes.pop();save();paint()};
  new ResizeObserver(paint).observe(canvas);panel.addEventListener('toggle',paint);
 });
 
